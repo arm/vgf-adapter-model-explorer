@@ -15,6 +15,4 @@ jobs:
     if: >-
       ${{ github.repository_owner != 'arm' &&
       (github.event.action != 'edited' || github.event.changes.base != null) }}
-    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/codex-pr-review.yaml@2d163fc0166eeae3317b247a8bc3434e2c711b25
-    secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/codex-pr-review.yaml@999114fbd745a952b5d96203dd6441cc269247ca
