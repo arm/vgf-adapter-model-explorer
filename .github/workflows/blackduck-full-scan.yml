@@ -25,7 +25,7 @@ on:
       snippet-matching:
         description: "Enable Black Duck snippet matching."
         required: true
-        default: false
+        default: true
         type: boolean
 
 permissions:
