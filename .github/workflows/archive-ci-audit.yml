@@ -89,7 +89,7 @@ jobs:
             kv/data/MLIA/CI?version=${{ vars.VAULT_CI_SECRET_VERSION || '0' }} PUBLISH_PYPI_USERNAME | AUDIT_USERNAME ;
             kv/data/MLIA/CI?version=${{ vars.VAULT_CI_SECRET_VERSION || '0' }} PUBLISH_PYPI_PASSWORD | AUDIT_PASSWORD
       - name: Archive evidence
-        uses: Arm-Debug/github-workflow-wizardry/.github/actions/archive-workflow-run@4abb097114ba009b2a4847769eda1b620e97411f
+        uses: Arm-Debug/github-workflow-wizardry/.github/actions/archive-workflow-run@999114fbd745a952b5d96203dd6441cc269247ca
         with:
           run-id: ${{ inputs.run-id || format('{0}', github.event.workflow_run.id) }}
           run-attempt: ${{ needs.check-release-tag.outputs.run-attempt }}

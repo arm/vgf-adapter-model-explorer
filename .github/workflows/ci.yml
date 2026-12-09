@@ -160,6 +160,7 @@ jobs:
       url: https://pypi.org/p/vgf-adapter-model-explorer
     permissions:
       contents: write
+      pull-requests: read
       id-token: write
 
     steps:
@@ -170,7 +171,7 @@ jobs:
           persist-credentials: false
 
       - name: Generate release notes
-        uses: orhun/git-cliff-action@d77b37db2e3f7398432d34b72a12aa3e2ba87e51 # v4.6.0
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         id: git-cliff
         with:
           config: cliff.toml
