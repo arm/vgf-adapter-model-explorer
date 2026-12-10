@@ -38,7 +38,7 @@ permissions:
 jobs:
   blackduck:
     if: ${{ github.event.repository.private }}
-    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/blackduck-full-scan.yml@9782d5a19c7c2f41532f4872426e56b1a3d61d06
+    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/blackduck-full-scan.yml@c782259b0d6e070311f2f86299e68800f81712d4
     with:
       project-name: ${{ inputs['project-name'] }}
       project-version: ${{ inputs['project-version'] }}
