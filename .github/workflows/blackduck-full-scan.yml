@@ -22,6 +22,10 @@ on:
         required: true
         default: false
         type: boolean
+      upload-source:
+        description: "Upload scanned source files to Black Duck for side-by-side review."
+        type: boolean
+        default: true
       snippet-matching:
         description: "Enable Black Duck snippet matching."
         required: true
@@ -34,12 +38,13 @@ permissions:
 jobs:
   blackduck:
     if: ${{ github.event.repository.private }}
-    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/blackduck-full-scan.yml@b1fec023c429c1027d936170f696a6ee6711ce6e
+    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/blackduck-full-scan.yml@9782d5a19c7c2f41532f4872426e56b1a3d61d06
     with:
       project-name: ${{ inputs['project-name'] }}
       project-version: ${{ inputs['project-version'] }}
       source-path: ${{ inputs['source-path'] }}
       python-dependencies: ${{ inputs['python-dependencies'] }}
+      upload-source: ${{ inputs['upload-source'] }}
       snippet-matching: ${{ inputs['snippet-matching'] }}
       vault-namespace: ${{ vars.VAULT_NAMESPACE }}
       vault-secrets: |
