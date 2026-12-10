@@ -12,7 +12,7 @@ permissions:
 jobs:
   checks:
     if: ${{ github.event.repository.private }}
-    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/internal-checks.yml@b1fec023c429c1027d936170f696a6ee6711ce6e
+    uses: Arm-Debug/github-workflow-wizardry/.github/workflows/internal-checks.yml@226a53931666a112fc2e5c5e3006940f1460bdec
     with:
       internal_scan: true
       internal_review: true
