@@ -58,17 +58,48 @@ jobs:
           persist-credentials: false
 
       - name: Install plugin Python packages
-        run: uv pip install --system --only-binary spirv-adapter-model-explorer . --group dev --group coverage
+        shell: bash
+        run: |
+          VENV_DIR=$(python -c "import os, tempfile; print(tempfile.mkdtemp(prefix='vgf-tests-', dir=os.environ['RUNNER_TEMP']))")
+          python -m venv "$VENV_DIR"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            VENV_BIN="$VENV_DIR/Scripts"
+            VENV_PYTHON="$VENV_BIN/python.exe"
+          else
+            VENV_BIN="$VENV_DIR/bin"
+            VENV_PYTHON="$VENV_BIN/python"
+          fi
+          echo "$VENV_BIN" >> "$GITHUB_PATH"
+          echo "VGF_TEST_PYTHON=$VENV_PYTHON" >> "$GITHUB_ENV"
+          uv pip install --python "$VENV_PYTHON" --only-binary spirv-adapter-model-explorer . --group dev --group coverage
+          uv pip check --python "$VENV_PYTHON"
+
+      - name: Verify SPIR-V runtime
+        shell: bash
+        run: |
+          "$VGF_TEST_PYTHON" - <<'PY'
+          import ctypes
+          import sys
+          from importlib.metadata import version
+          from spirv_adapter_model_explorer.native.loader import spirv_tools_library_path
+
+          print(f"Test interpreter: {sys.executable}")
+          print(f"SPIR-V adapter: {version('spirv-adapter-model-explorer')}")
+          library = spirv_tools_library_path()
+          print(f"SPIRV-Tools library: {library}")
+          ctypes.CDLL(library)
+          PY
 
       - name: Lint and Format Check
+        shell: bash
         run: |
-          ruff check --output-format=github
-          ruff format --check
+          "$VGF_TEST_PYTHON" -m ruff check --output-format=github
+          "$VGF_TEST_PYTHON" -m ruff format --check
 
       - name: Type Check
         shell: bash
         run: |
-          pyright --pythonpath "$(python -c 'import sys; print(sys.executable)')"
+          "$VGF_TEST_PYTHON" -m pyright --pythonpath "$VGF_TEST_PYTHON"
 
       - name: Run Tests
         shell: bash
@@ -83,7 +114,7 @@ jobs:
               "$MATRIX_PYTHON_VERSION" == "$DEFAULT_PY_VERSION" ]]; then
             PYTEST_CVG_FLAGS=(-v --cov=vgf_adapter_model_explorer --cov-report=lcov:reports/lcov.info)
           fi
-          pytest --tb=short "${PYTEST_CVG_FLAGS[@]}"
+          "$VGF_TEST_PYTHON" -m pytest --tb=short "${PYTEST_CVG_FLAGS[@]}"
 
       - name: Upload coverage to Qlty
         if: matrix.runner == vars.LINUX_RUNNER && matrix.python-version == env.DEFAULT_PY_VERSION
