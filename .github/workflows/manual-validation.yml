@@ -75,7 +75,8 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
           persist-credentials: false
 
-      - uses: ./.github/actions/build-wheel
+      # Actionlint does not yet support GitHub's self-repository syntax.
+      - uses: ./.github/actions/build-wheel # zizmor: ignore[self-repository]
         env:
           PIP_INDEX_URL: https://pypi.org/simple
         with:
@@ -157,7 +158,8 @@ jobs:
           merge-multiple: true
 
       - name: Publish distribution to internal PyPI
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        # The target package registry requires credential-based authentication.
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # zizmor: ignore[use-trusted-publishing]
         with:
           repository-url: ${{ steps.vault.outputs.PUBLISH_PYPI_HOST }}
           user: ${{ steps.vault.outputs.PUBLISH_PYPI_USERNAME }}

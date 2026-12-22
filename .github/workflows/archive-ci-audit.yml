@@ -3,7 +3,9 @@
 
 name: Archive CI audit
 on:
-  workflow_run:
+  # Only validated successful release-tag runs reach the pinned archiver.
+  # Artifacts are archived as opaque ZIPs, never extracted or executed.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows:
       - "VGF Adapter for Model Explorer CI"
     types: [completed]

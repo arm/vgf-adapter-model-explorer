@@ -59,6 +59,7 @@ mode = "comment"
 
 [[plugin]]
 name = "zizmor"
+version = "1.33.1"
 mode = "comment"
 
 [[exclude]]
@@ -68,3 +69,17 @@ plugins = ["bandit"]
 [[source]]
 name = "default"
 default = true
+
+# Include composite actions and Dependabot configuration in workflow security checks.
+[file_types.github-security]
+globs = [
+  ".github/workflows/*.yml",
+  ".github/workflows/*.yaml",
+  ".github/actions/**/action.yml",
+  ".github/actions/**/action.yaml",
+  ".github/dependabot.yml",
+  ".github/dependabot.yaml",
+]
+
+[plugins.definitions.zizmor]
+file_types = ["github-security"]
